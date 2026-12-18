@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Pop Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <main class="game-container">
+        <header class="header">
+            <h1>🫧 Bubble Pop Game</h1>
+            <p>Pop the bubbles and beat your high score!</p>
+        </header>
+
+        <section class="score-board" aria-label="Game statistics">
+            <div class="score-card"><span>🏆 Score</span><h2 id="score">0</h2></div>
+            <div class="score-card"><span>⏱ Time</span><h2 id="timer">60</h2></div>
+            <div class="score-card"><span>👑 Best Score</span><h2 id="highScore">0</h2></div>
+        </section>
+
+        <div class="progress-container" aria-label="Time remaining">
+            <div id="timerProgress"></div>
+        </div>
+
+        <section class="settings">
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+            <button id="soundBtn" class="sound-btn" type="button">🔊 Sound ON</button>
+        </section>
+
+        <section id="gameArea" aria-label="Bubble popping game area">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon">🫧</div>
+                <h2>Ready to Pop?</h2>
+                <p>Click or tap as many bubbles as possible before time runs out!</p>
+                <button id="startBtn" class="main-btn" type="button">▶ Start Game</button>
+            </div>
+
+            <div id="gameOverScreen" class="game-over hidden">
+                <div class="game-over-icon">🎉</div>
+                <h2>Game Over!</h2>
+                <p>Great job! You completed the challenge.</p>
+                <div class="final-score">Your Score:<strong id="finalScore">0</strong></div>
+                <p id="resultMessage" aria-live="polite"></p>
+                <button id="playAgainBtn" class="main-btn" type="button">🔄 Play Again</button>
+            </div>
+        </section>
+
+        <footer class="bottom-info">
+            <p>🎯 Pop bubbles to earn points!</p>
+            <p>💡 Golden bubbles give bonus points!</p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
